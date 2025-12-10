@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-section">
+        <header>
+            <div class="user-info" id="user-profile">
+                </div>
+            <button id="logout-btn">Deconectare</button>
+        </header>
+
+        <main>
+            <section class="search-container">
+                <h2>Caută Muzică</h2>
+                <input type="text" id="search-input" placeholder="Caută melodii, artiști, albume...">
+                <div id="search-results" class="grid-container"></div>
+            </section>
+
+            <hr>
+
+            <section>
+                <h2>Top 5 Melodii</h2>
+                <div id="top-tracks" class="grid-container"></div>
+            </section>
+
+            <section>
+                <h2>Top 5 Artiști</h2>
+                <div id="top-artists" class="grid-container"></div>
+            </section>
+
+            <section>
+                <h2>Top 5 Albume</h2>
+                <div id="top-albums" class="grid-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
