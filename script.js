@@ -1,10 +1,9 @@
 console.log("--> Scriptul v8.0 (OFFICIAL REAL URLs) a pornit...");
 
 // --- 1. CONFIGURARE ---
-const CLIENT_ID = 'b3a8f97d731145a980900e354a18d5e5'; // <--- PUNE ID-UL TĂU AICI
+const CLIENT_ID = 'b3a8f97d731145a980900e354a18d5e5';
 const REDIRECT_URI = 'http://127.0.0.1:5500/index.html'; 
 
-// !!! ADRESELE OFICIALE SPOTIFY (Acum sunt corecte) !!!
 const AUTH_ENDPOINT = 'https://accounts.spotify.com/authorize';
 const API_BASE_URL = 'https://api.spotify.com/v1';
 
@@ -21,7 +20,6 @@ const searchInput = document.getElementById('search-input');
 // Butonul de Login (pe login.html)
 if (loginBtn) {
     loginBtn.addEventListener('click', () => {
-        // Construim link-ul oficial
         const url = `${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&scope=${encodeURIComponent(SCOPES)}&response_type=token&show_dialog=true`;
         console.log("Navighez spre Spotify (Oficial):", url);
         window.location.href = url;
@@ -52,7 +50,6 @@ const getTokenFromUrl = () => {
 
 // --- 4. LOGICA DE PORNIRE (Load) ---
 window.addEventListener('load', async () => {
-    // Verificăm erorile din URL (cum ar fi cea din screenshot-ul tau)
     if (window.location.hash.includes('error=')) {
         console.error("Eroare de la Spotify detectată în URL!");
         alert("Eroare de configurare Spotify! Asigură-te că Redirect URI din cod este identic cu cel din Spotify Dashboard.");
@@ -64,7 +61,6 @@ window.addEventListener('load', async () => {
     const urlToken = hash.access_token;
     const storedToken = localStorage.getItem('spotify_token');
 
-    // Curățăm URL-ul
     window.location.hash = "";
 
     // 1. Dacă avem token nou din URL, îl salvăm
@@ -218,4 +214,5 @@ function renderGrid(items, containerId) {
         card.innerHTML = `<img src="${imgUrl}"><h3>${title}</h3><p>${subtitle}</p>`;
         container.appendChild(card);
     });
+
 }
